@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vida Pilot by Florescer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['Libre Baskerville', 'serif'],
+              sans: ['Montserrat', 'sans-serif'],
+            },
+            colors: {
+              sage: {
+                50: '#f4f7f4', 100: '#e6ede6', 200: '#cfddcf', 300: '#acc4ac',
+                400: '#81a381', 500: '#5f845f', 600: '#4a694a', 700: '#3c543c',
+                800: '#324432', 900: '#2a392a',
+              },
+              terracotta: {
+                50: '#fcf8f7', 100: '#f8f0ee', 200: '#f0dfda', 300: '#e3c4ba',
+                400: '#d1a193', 500: '#bd7b6a', 600: '#aa6556', 700: '#8d5347',
+                800: '#75473e', 900: '#623f37',
+              }
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+              'pulse-soft': 'pulseSoft 3s infinite',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              pulseSoft: {
+                '0%, 100%': { opacity: '1' },
+                '50%': { opacity: '0.8' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background: linear-gradient(135deg, #fcf8f7 0%, #f4f7f4 100%);
+        color: #2a392a;
+        min-height: 100vh;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 8px 32px 0 rgba(74, 105, 74, 0.1);
+      }
+      .radial-progress {
+        --percent: 0;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, white 79%, transparent 80% 100%),
+                    conic-gradient(#5f845f calc(var(--percent) * 1%), #e6ede6 0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .step-enter { animation: fade-in-up 0.4s ease-out; }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #cfddcf; border-radius: 10px; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.41.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.45.0"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>
